@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131c">
+<title>TEVO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1018;color:#f5f6fa;font-family:Arial,sans-serif}
+header{padding:25px 22px}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px}
+main{padding:20px;max-width:650px;margin:auto}
+.card{background:#171c29;border:1px solid #292f40;border-radius:17px;padding:17px;margin:15px 0}
+button{padding:12px;border:0;border-radius:10px;background:#818cff;color:#10131c;font-weight:bold}
+input{padding:12px;border-radius:10px;background:#101521;color:white;border:1px solid #343b50}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#141925;display:flex;justify-content:space-around;padding:12px}
+.nav button{background:none;color:white}
+.page{display:none}
+.page.active{display:block}
+.task{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #292f40}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TEVO</div>
+<p>YOUR LIFE. SMARTER.</p>
+</header>
+<main>
+<section id="home" class="page active">
+<h1>ברוך הבא ל-TEVO</h1>
+<p>בוא נעשה סדר ביום שלך.</p>
+<div class="card">
+<h3>היום שלך</h3>
+<p>המשימות שלך, המטרות שלך וההתקדמות שלך.</p>
+</div>
+<div class="card">
+<h3>העוזר האישי שלך</h3>
+<button onclick="showPage('chat')">פתח צ'אט AI</button>
+</div>
+</section>
+<section id="tasks" class="page">
+<h1>המשימות שלי</h1>
+<div class="card">
+<input id="taskInput" placeholder="מה צריך לעשות?">
+<button onclick="addTask()">הוסף</button>
+<div id="taskList"></div>
+</div>
+</section>
+<section id="calendar" class="page">
+<h1>היומן שלי</h1>
+<div class="card">
+<input id="eventName" placeholder="שם האירוע">
+<input id="eventDate" type="date">
+<button onclick="addEvent()">הוסף אירוע</button>
+<div id="eventList"></div>
+</div>
+</section>
+<section id="chat" class="page">
+<h1>TEVO AI</h1>
+<div class="card">
+<div id="messages">שלום! איך אפשר לעזור לך?</div>
+<input id="chatInput" placeholder="כתוב הודעה">
+<button onclick="sendMessage()">שלח</button>
+</div>
+</section>
+<section id="profile" class="page">
+<h1>הפרופיל שלי</h1>
+<div class="card">
+<h2>ברוך הבא ל-TEVO</h2>
+<p>המקום האישי שלך לניהול החיים.</p>
+</div>
+</section>
+</main>
+<nav class="nav">
+<button onclick="showPage('home')">בית</button>
+<button onclick="showPage('tasks')">משימות</button>
+<button onclick="showPage('calendar')">יומן</button>
+<button onclick="showPage('chat')">AI</button>
+<button onclick="showPage('profile')">פרופיל</button>
+</nav>
+<script>
+let tasks=[];
+let events=[];
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function addTask(){
+let input=document.getElementById('taskInput');
+if(!input.value.trim())return;
+tasks.push(input.value.trim());
+input.value='';
+renderTasks();
+}
+function renderTasks(){
+document.getElementById('taskList').innerHTML=tasks.map((t,i)=>'<div class="task">'+t+' <button onclick="deleteTask('+i+')">מחק</button></div>').join('');
+}
+function deleteTask(i){
+tasks.splice(i,1);
+renderTasks();
+}
+function addEvent(){
+let name=document.getElementById('eventName').value;
+let date=document.getElementById('eventDate').value;
+if(!name||!date)return;
+events.push(name+' - '+date);
+document.getElementById('eventList').innerHTML=events.map(e=>'<div class="task">'+e+'</div>').join('');
+}
+function sendMessage(){
+let input=document.getElementById('chatInput');
+if(!input.value.trim())return;
+document.getElementById('messages').innerHTML+=' <div class="task">אתה: '+input.value+'</div><div class="task">TEVO: אני כאן כדי לעזור לך לתכנן את היום.</div>';
+input.value='';
+}
+</script>
+</body>
+</html>
